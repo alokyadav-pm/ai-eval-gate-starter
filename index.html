@@ -73,6 +73,20 @@
     <div class="note"><strong>Release Decision — BLOCKED:</strong> Although local inference incurred $0 API cost (P50 = 859 ms, P95 = 1,028 ms; local compute overhead still applies), <code>qwen2.5vl:3b</code> missed <strong>30/30 mandatory human-escalation cases (40.0% overall accuracy, 0.0% escalation recall)</strong>. The release gate automatically blocked deployment—demonstrating why small local models require escalation guardrails before production use.</div>
   </div>
 </div>
+
+<footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
+  <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Static Scorecard (250-Case CI Benchmark + Local Ollama 50-Case Run)</div>
+    <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> Synthetic 250 cases (200 dev + 50 held-out, 15 categories)</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="https://github.com/alokyadav-pm/ai-eval-gate-starter" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Source Code</a>
+      <a href="https://github.com/alokyadav-pm/ai-eval-gate-starter/actions/workflows/eval-gate.yml" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">CI Workflow</a>
+      <a href="https://github.com/alokyadav-pm/ai-eval-gate-starter/blob/main/docs/DATA_CARD.md" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Scope &amp; Limitations</a>
+    </div>
+  </div>
+</footer>
+
 <script>
 function showTab(id, btn) {
   document.getElementById("bench250").style.display = id === "bench250" ? "block" : "none";
