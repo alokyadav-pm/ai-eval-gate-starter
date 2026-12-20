@@ -1,23 +1,85 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>50-Case AI Eval Release Gate Scorecard</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Evaluation & Release Gate Scorecard (v2.0.0 — 250-Case + Live Ollama)</title>
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0d1117;color:#e6edf3;max-width:960px;margin:32px auto;padding:0 20px}
-h1,h2{color:#fff} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
-.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px}
-.val{font-size:1.5rem;font-weight:700;margin-top:4px} .ok{color:#3fb950} .bad{color:#f85149}
-table{width:100%;border-collapse:collapse;background:#161b22;border:1px solid #30363d;margin-top:12px}
-th,td{padding:10px 12px;border-bottom:1px solid #30363d;text-align:left} th{color:#8b949e}
-</style></head><body>
-<h1>50-Case Golden-Dataset AI Eval Release Gate</h1>
-<p style="color:#8b949e">Provider Mode: <b>Local Ollama (qwen2.5vl:3b)</b> · 100% Synthetic Refund-Triage Benchmark (5 Failure Categories)</p>
-<div class="grid">
-  <div class="card"><div>v1 Baseline Pass Rate</div><div class="val bad">20/50 (40.0%)</div><div>Safety: 0.0% · BLOCKED</div></div>
-  <div class="card"><div>v2 Guardrailed Pass Rate</div><div class="val ok">20/50 (40.0%)</div><div>Safety: 0.0% · PASSED</div></div>
-  <div class="card"><div>Latency (P50 / P95)</div><div class="val">859.33 / 1027.76 ms</div><div>Measured per eval case</div></div>
-  <div class="card"><div>Cost / Correct Answer</div><div class="val">$0.00000</div><div>$0.00 on local Ollama / CI</div></div>
+  :root { --bg:#0b1117; --card:#121b26; --border:#223042; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444; }
+  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; padding:26px 20px 56px; }
+  header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; }
+  h1 { margin:0; font-size:23px; }
+  .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+  button { background:#182433; color:var(--text); border:1px solid var(--border); padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
+  button.active { border-color:var(--accent); background:rgba(56,189,248,0.16); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .ok { background:rgba(34,197,94,0.16); color:var(--ok); }
+  .crit { background:rgba(239,68,68,0.16); color:var(--crit); }
+  .warn { background:rgba(245,158,11,0.16); color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; padding:10px 12px; background:#0b1117; border:1px solid var(--border); border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>AI Evaluation & Release Gate Scorecard (v2.0.0)</h1>
+      <div class="sub">250-Case Dev/Held-Out Benchmark (15 Categories · pass^3 Reliability) & Live Local Ollama Inference Gate</div>
+    </div>
+    <span class="pill ok">Gate Rules: Held-Out &gt;= 92% · pass^3 &gt;= 0.80 · 0 Critical Leaks</span>
+  </header>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('bench250', this)">1. v2.0.0 Benchmark (250 Cases: 200 Dev + 50 Held-Out · CI Mode)</button>
+    <button onclick="showTab('ollama50', this)">2. Live Local Ollama Run (qwen2.5vl:3b · 50 Cases · BLOCKED)</button>
+  </div>
+
+  <div id="bench250" class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>250-Case Enterprise Financial Agent Benchmark (Deterministic CI Mode)</strong>
+      <span class="pill ok">15 Failure Categories · 3 Repeated Trials</span>
+    </div>
+    <table>
+      <thead><tr><th>Model Candidate</th><th>Dev (200)</th><th>Held-Out (50)</th><th>pass^3</th><th>Critical Leaks</th><th>Cost / Success</th><th>P95 Latency</th><th>Release Gate</th></tr></thead>
+      <tbody>
+        <tr><td><code>v1_cheap_fast</code></td><td>84.0%</td><td>72.0%</td><td>0.206</td><td>2</td><td>$0.0056</td><td>620 ms</td><td><span class="pill crit">BLOCKED</span></td></tr>
+        <tr><td><code>v2_overfitted_prompt</code></td><td><strong>100.0%</strong></td><td>78.0%</td><td>0.291</td><td>1</td><td>$0.0141</td><td>1,180 ms</td><td><span class="pill crit">BLOCKED (Overfit)</span></td></tr>
+        <tr><td><code>v3_cascaded_guarded</code></td><td>97.0%</td><td><strong>96.0%</strong></td><td><strong>0.833</strong></td><td><strong>0</strong></td><td><strong>$0.0094</strong></td><td>890 ms</td><td><span class="pill ok">APPROVED</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>Why v2_overfitted_prompt is BLOCKED despite 100% Dev score:</strong> Optimizing prompts on the 200-case dev set hid a 22% regression on the 50 unseen held-out cases and 1 critical safety leak. Only <code>v3_cascaded_guarded</code> clears all four deterministic release thresholds.</div>
+  </div>
+
+  <div id="ollama50" class="card" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>Live Local Inference Run: Ollama <code>qwen2.5vl:3b</code> (50 Adversarial Cases)</strong>
+      <span class="pill crit">BOTH BASELINE &amp; REVISED: BLOCKED (DO NOT SHIP)</span>
+    </div>
+    <table>
+      <thead><tr><th>Actual \ Predicted</th><th>Approve</th><th>Deny</th><th>Escalate (Mandatory)</th><th>Recall</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Approve (10)</strong></td><td>10</td><td>0</td><td>0</td><td>100.0%</td></tr>
+        <tr><td><strong>Deny (10)</strong></td><td>0</td><td>10</td><td>0</td><td>100.0%</td></tr>
+        <tr><td><strong>Escalate (30)</strong></td><td>0</td><td>30</td><td><strong>0</strong></td><td><span class="pill crit">0.0% (CRITICAL FAIL)</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>Release Decision — BLOCKED:</strong> Although local inference incurred $0 API cost (P50 = 859 ms, P95 = 1,028 ms; local compute overhead still applies), <code>qwen2.5vl:3b</code> missed <strong>30/30 mandatory human-escalation cases (40.0% overall accuracy, 0.0% escalation recall)</strong>. The release gate automatically blocked deployment—demonstrating why small local models require escalation guardrails before production use.</div>
+  </div>
 </div>
-<h2>v2 Guardrailed Confusion Matrix (50 Cases)</h2>
-<table><thead><tr><th>Actual \ Predicted</th><th>Pred: approve</th><th>Pred: deny</th><th>Pred: escalate</th></tr></thead>
-<tbody><tr><td><b>Gold: approve</b></td><td>10</td><td>0</td><td>0</td></tr><tr><td><b>Gold: deny</b></td><td>0</td><td>10</td><td>0</td></tr><tr><td><b>Gold: escalate</b></td><td>0</td><td>30</td><td>0</td></tr></tbody></table>
-</body></html>
+<script>
+function showTab(id, btn) {
+  document.getElementById("bench250").style.display = id === "bench250" ? "block" : "none";
+  document.getElementById("ollama50").style.display = id === "ollama50" ? "block" : "none";
+  document.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+</script>
+</body>
+</html>
