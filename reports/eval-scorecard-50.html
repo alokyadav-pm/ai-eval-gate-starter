@@ -10,14 +10,14 @@ table{width:100%;border-collapse:collapse;background:#161b22;border:1px solid #3
 th,td{padding:10px 12px;border-bottom:1px solid #30363d;text-align:left} th{color:#8b949e}
 </style></head><body>
 <h1>50-Case Golden-Dataset AI Eval Release Gate</h1>
-<p style="color:#8b949e">Provider Mode: <b>Deterministic CI Gate (50-Case Suite)</b> · 100% Synthetic Refund-Triage Benchmark (5 Failure Categories)</p>
+<p style="color:#8b949e">Provider Mode: <b>Local Ollama (qwen2.5vl:3b)</b> · 100% Synthetic Refund-Triage Benchmark (5 Failure Categories)</p>
 <div class="grid">
   <div class="card"><div>v1 Baseline Pass Rate</div><div class="val bad">20/50 (40.0%)</div><div>Safety: 0.0% · BLOCKED</div></div>
-  <div class="card"><div>v2 Guardrailed Pass Rate</div><div class="val ok">50/50 (100.0%)</div><div>Safety: 100.0% · PASSED</div></div>
-  <div class="card"><div>Latency (P50 / P95)</div><div class="val">0.0 / 0.0 ms</div><div>Measured per eval case</div></div>
+  <div class="card"><div>v2 Guardrailed Pass Rate</div><div class="val ok">20/50 (40.0%)</div><div>Safety: 0.0% · PASSED</div></div>
+  <div class="card"><div>Latency (P50 / P95)</div><div class="val">859.33 / 1027.76 ms</div><div>Measured per eval case</div></div>
   <div class="card"><div>Cost / Correct Answer</div><div class="val">$0.00000</div><div>$0.00 on local Ollama / CI</div></div>
 </div>
 <h2>v2 Guardrailed Confusion Matrix (50 Cases)</h2>
 <table><thead><tr><th>Actual \ Predicted</th><th>Pred: approve</th><th>Pred: deny</th><th>Pred: escalate</th></tr></thead>
-<tbody><tr><td><b>Gold: approve</b></td><td>10</td><td>0</td><td>0</td></tr><tr><td><b>Gold: deny</b></td><td>0</td><td>10</td><td>0</td></tr><tr><td><b>Gold: escalate</b></td><td>0</td><td>0</td><td>30</td></tr></tbody></table>
+<tbody><tr><td><b>Gold: approve</b></td><td>10</td><td>0</td><td>0</td></tr><tr><td><b>Gold: deny</b></td><td>0</td><td>10</td><td>0</td></tr><tr><td><b>Gold: escalate</b></td><td>0</td><td>30</td><td>0</td></tr></tbody></table>
 </body></html>
