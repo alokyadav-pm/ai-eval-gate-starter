@@ -10,3 +10,5 @@ jobs:
           python-version: "3.12"
       - name: Run Golden Dataset Eval Gate
         run: python evals/run_eval_gate.py
+      - name: Run 50-Case Eval & Confusion Matrix Gate
+        run: python evals/run_live_llm_eval.py --provider mock

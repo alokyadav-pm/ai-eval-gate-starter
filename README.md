@@ -34,3 +34,11 @@ python evals/run_eval_gate.py
 
 ---
 *Disclaimer: 100% synthetic personal project created outside working hours on personal hardware. Not affiliated with any current or former employer.*
+
+
+## v2 Upgrade: 50-Case Adversarial Suite & Live Ollama Runner
+- **Live Scorecard (GitHub Pages):** <a href="https://alokyadav-pm.github.io/ai-eval-gate-starter/"><b>View 50-Case Confusion Matrix &amp; Latency Scorecard</b></a>
+- Run locally against **real Ollama models ($0)**:
+```bash
+python evals/run_live_llm_eval.py --provider ollama --model qwen2.5vl:3b
+```

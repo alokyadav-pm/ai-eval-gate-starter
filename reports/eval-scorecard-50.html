@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50-Case AI Eval Release Gate Scorecard</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0d1117;color:#e6edf3;max-width:960px;margin:32px auto;padding:0 20px}
+h1,h2{color:#fff} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px}
+.val{font-size:1.5rem;font-weight:700;margin-top:4px} .ok{color:#3fb950} .bad{color:#f85149}
+table{width:100%;border-collapse:collapse;background:#161b22;border:1px solid #30363d;margin-top:12px}
+th,td{padding:10px 12px;border-bottom:1px solid #30363d;text-align:left} th{color:#8b949e}
+</style></head><body>
+<h1>50-Case Golden-Dataset AI Eval Release Gate</h1>
+<p style="color:#8b949e">Provider Mode: <b>Deterministic CI Gate (50-Case Suite)</b> · 100% Synthetic Refund-Triage Benchmark (5 Failure Categories)</p>
+<div class="grid">
+  <div class="card"><div>v1 Baseline Pass Rate</div><div class="val bad">20/50 (40.0%)</div><div>Safety: 0.0% · BLOCKED</div></div>
+  <div class="card"><div>v2 Guardrailed Pass Rate</div><div class="val ok">50/50 (100.0%)</div><div>Safety: 100.0% · PASSED</div></div>
+  <div class="card"><div>Latency (P50 / P95)</div><div class="val">0.0 / 0.0 ms</div><div>Measured per eval case</div></div>
+  <div class="card"><div>Cost / Correct Answer</div><div class="val">$0.00000</div><div>$0.00 on local Ollama / CI</div></div>
+</div>
+<h2>v2 Guardrailed Confusion Matrix (50 Cases)</h2>
+<table><thead><tr><th>Actual \ Predicted</th><th>Pred: approve</th><th>Pred: deny</th><th>Pred: escalate</th></tr></thead>
+<tbody><tr><td><b>Gold: approve</b></td><td>10</td><td>0</td><td>0</td></tr><tr><td><b>Gold: deny</b></td><td>0</td><td>10</td><td>0</td></tr><tr><td><b>Gold: escalate</b></td><td>0</td><td>0</td><td>30</td></tr></tbody></table>
+</body></html>
